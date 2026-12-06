@@ -5,8 +5,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip project
-        run: unzip -o *.zip
+      - name: Unzip and fix code
+        run: |
+          unzip -o *.zip
+          FILE="GlassLauncher/app/src/main/java/com/glass/launcher/MainActivity.kt"
+          sed -i 's/beyondViewportPageCount/beyondBoundsPageCount/g' "$FILE"
+          sed -i '1s/^/@file:OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)\n/' "$FILE"
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
